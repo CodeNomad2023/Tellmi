@@ -1,0 +1,437 @@
+//
+//  ContentView.swift
+//  OrganizationApp
+//
+//  Main app interface - config-driven tab view with widgets
+//
+
+import SwiftUI
+import UniformTypeIdentifiers
+import Combine
+
+// MARK: - Celebration Manager
+
+class CelebrationManager: ObservableObject {
+    @Published var showCelebration = false
+    @Published var celebrationMessage = ""
+    
+    func celebrate(message: String) {
+        celebrationMessage = message
+        showCelebration = true
+        
+        // Auto-hide after 2 seconds
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+            self.showCelebration = false
+        }
+    }
+}
+
+struct ContentView: View {
+    @StateObject private var configEngine = ConfigEngine()
+    @StateObject private var integrationManager = IntegrationManager()
+    @StateObject private var celebrationManager = CelebrationManager()
+    @State private var selectedTabId: String?
+    @State private var showingChat = false
+    @State private var showingSettings = false
+    
+    var body: some View {
+        NavigationStack {
+            ZStack {
+                // Main tab view
+                if configEngine.config.tabs.isEmpty {
+                    EmptyStateView()
+                } else {
+                    TabView(selection: $selectedTabId) {
+                        ForEach(configEngine.config.tabs.sorted(by: { $0.order < $1.order })) { tab in
+                            TabContentView(
+                                tab: tab,
+                                widgets: widgetsForTab(tab.id),
+                                configEngine: configEngine,
+                                integrationManager: integrationManager,
+                                celebrationManager: celebrationManager,
+                                showingChat: $showingChat
+                            )
+                            .tabItem {
+                                Label(tab.name, systemImage: tab.icon ?? "square.grid.2x2")
+                            }
+                            .tag(tab.id)
+                        }
+                    }
+                    .onAppear {
+                        // Select first tab by default
+                        if selectedTabId == nil, let firstTab = configEngine.config.tabs.first {
+                            selectedTabId = firstTab.id
+                        }
+                        
+                        // Sync integrations from config to integration manager
+                        syncIntegrations()
+                    }
+                }
+                
+                // Floating chat button
+                VStack {
+                    Spacer()
+                    HStack {
+                        Spacer()
+                        Button(action: { showingChat = true }) {
+                            Image(systemName: "message.fill")
+                                .font(.system(size: 24))
+                                .foregroundColor(.white)
+                                .frame(width: 60, height: 60)
+                                .background(Color.blue)
+                                .clipShape(Circle())
+                                .shadow(radius: 4)
+                        }
+                        .padding()
+                    }
+                }
+                
+                // Full-screen celebration overlay
+                if celebrationManager.showCelebration {
+                    CelebrationOverlay(message: celebrationManager.celebrationMessage)
+                        .transition(.opacity)
+                        .zIndex(999)
+                }
+            }
+            .navigationTitle(currentTabName)
+            .navigationBarTitleDisplayMode(.large)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button(action: { showingSettings = true }) {
+                        Image(systemName: "gear")
+                    }
+                }
+            }
+            .sheet(isPresented: $showingChat) {
+                ChatView(configEngine: configEngine)
+            }
+            .sheet(isPresented: $showingSettings) {
+                SettingsView(configEngine: configEngine, integrationManager: integrationManager)
+            }
+        }
+    }
+    
+    // MARK: - Helpers
+    
+    private var currentTabName: String {
+        guard let selectedTabId,
+              let tab = configEngine.config.tabs.first(where: { $0.id == selectedTabId }) else {
+            return "Dashboard"
+        }
+        return tab.name
+    }
+    
+    private func widgetsForTab(_ tabId: String) -> [Widget] {
+        return configEngine.config.widgets.filter { $0.tabId == tabId }
+    }
+    
+    private func syncIntegrations() {
+        // Connect all integrations that are in the config
+        Task {
+            for integration in configEngine.config.integrations where integration.enabled {
+                let sourceId = integration.type.rawValue
+                if !integrationManager.isConnected(sourceId) {
+                    try? await integrationManager.connect(sourceId: sourceId)
+                }
+            }
+        }
+    }
+}
+
+// MARK: - Tab Content View
+
+struct TabContentView: View {
+    let tab: Tab
+    let widgets: [Widget]
+    @ObservedObject var configEngine: ConfigEngine
+    @ObservedObject var integrationManager: IntegrationManager
+    @ObservedObject var celebrationManager: CelebrationManager
+    @Binding var showingChat: Bool
+    
+    @State private var expandedWidget: Widget?
+    @State private var draggingWidget: Widget?
+    
+    var body: some View {
+        ScrollView {
+            if widgets.isEmpty {
+                VStack(spacing: 24) {
+                    Image(systemName: "sparkles")
+                        .font(.system(size: 70))
+                        .foregroundStyle(
+                            LinearGradient(
+                                colors: [.blue, .purple],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            )
+                        )
+                        .padding(.top, 60)
+                    
+                    VStack(spacing: 12) {
+                        Text("Your Dashboard Awaits")
+                            .font(.title)
+                            .fontWeight(.bold)
+                        
+                        Text("Just tell me what you'd like to track")
+                            .font(.body)
+                            .foregroundColor(.secondary)
+                    }
+                    
+                    VStack(alignment: .leading, spacing: 8) {
+                        SuggestionRow(icon: "drop.fill", text: "Track my water intake", color: .blue)
+                        SuggestionRow(icon: "book.fill", text: "Track my reading time", color: .orange)
+                        SuggestionRow(icon: "list.bullet", text: "Create a morning routine", color: .green)
+                    }
+                    .padding(.horizontal, 40)
+                    
+                    Button(action: { showingChat = true }) {
+                        HStack {
+                            Image(systemName: "message.fill")
+                            Text("Start Chatting")
+                        }
+                        .font(.headline)
+                        .foregroundColor(.white)
+                        .padding(.horizontal, 32)
+                        .padding(.vertical, 16)
+                        .background(Color.blue)
+                        .cornerRadius(12)
+                    }
+                    .padding(.top, 8)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 40)
+            } else {
+                // Dynamic grid based on preferences
+                let columnCount = configEngine.config.preferences.gridColumns
+                let columns = Array(repeating: GridItem(.flexible(), spacing: 16), count: columnCount)
+                
+                VStack(spacing: 16) {
+                    // Full-width widgets first (calendar, etc.)
+                    ForEach(widgets.filter { $0.type == "calendar-view" }) { widget in
+                        widgetCard(for: widget)
+                    }
+                    
+                    // Grid for other widgets
+                    LazyVGrid(columns: columns, spacing: 16) {
+                        ForEach(widgets.filter { $0.type != "calendar-view" }) { widget in
+                            widgetCard(for: widget)
+                        }
+                    }
+                }
+                .padding()
+                .blur(radius: expandedWidget != nil ? 5 : 0)
+                .animation(.spring(response: 0.3, dampingFraction: 0.7), value: expandedWidget != nil)
+            }
+        }
+        .background(Color(.systemGroupedBackground))
+        .overlay {
+            if let widget = expandedWidget {
+                WidgetDetailOverlay(
+                    widget: widget,
+                    configEngine: configEngine,
+                    integrationManager: integrationManager,
+                    onDismiss: { 
+                        withAnimation(.spring(response: 0.3, dampingFraction: 0.6)) {
+                            expandedWidget = nil
+                        }
+                    }
+                )
+                .transition(.scale.combined(with: .opacity))
+            }
+        }
+    }
+}
+
+// MARK: - Widget Drop Delegate
+
+struct WidgetDropDelegate: DropDelegate {
+    let widget: Widget
+    let widgets: [Widget]
+    @Binding var draggingWidget: Widget?
+    let configEngine: ConfigEngine
+    
+    func performDrop(info: DropInfo) -> Bool {
+        DispatchQueue.main.async {
+            draggingWidget = nil
+        }
+        return true
+    }
+    
+    func dropUpdated(info: DropInfo) -> DropProposal? {
+        return DropProposal(operation: .move)
+    }
+    
+    func dropEntered(info: DropInfo) {
+        guard let dragging = draggingWidget,
+              dragging.id != widget.id else { return }
+        
+        // Find indices
+        guard let fromIndex = widgets.firstIndex(where: { $0.id == dragging.id }),
+              let toIndex = widgets.firstIndex(where: { $0.id == widget.id }) else { return }
+        
+        // Reorder in config
+        reorderWidgets(from: fromIndex, to: toIndex)
+    }
+    
+    private func reorderWidgets(from: Int, to: Int) {
+        var updatedWidgets = configEngine.config.widgets
+        let movedWidget = updatedWidgets[from]
+        updatedWidgets.remove(at: from)
+        
+        let insertIndex = from < to ? to : to
+        updatedWidgets.insert(movedWidget, at: insertIndex)
+        
+        // Update positions
+        for (index, var widget) in updatedWidgets.enumerated() {
+            widget.position.row = index
+            updatedWidgets[index] = widget
+        }
+        
+        // Apply to config
+        Task { @MainActor in
+            configEngine.config.widgets = updatedWidgets
+            configEngine.saveConfig()
+            configEngine.objectWillChange.send()
+        }
+    }
+}
+
+// MARK: - Widget Detail Overlay
+
+struct WidgetDetailOverlay: View {
+    let widget: Widget
+    @ObservedObject var configEngine: ConfigEngine
+    @ObservedObject var integrationManager: IntegrationManager
+    let onDismiss: () -> Void
+    
+    var body: some View {
+        ZStack {
+            // Background tap to dismiss
+            Color.black.opacity(0.4)
+                .ignoresSafeArea()
+                .onTapGesture {
+                    onDismiss()
+                }
+            
+            // Expanded widget
+            VStack(spacing: 0) {
+                // Header with close button
+                HStack {
+                    Text(widget.title ?? "Widget")
+                        .font(.title2)
+                        .fontWeight(.bold)
+                    Spacer()
+                    Button(action: onDismiss) {
+                        Image(systemName: "xmark.circle.fill")
+                            .font(.title2)
+                            .foregroundColor(.secondary)
+                    }
+                }
+                .padding()
+                .background(Color(uiColor: .systemBackground))
+                
+                // Expanded widget view
+                ScrollView {
+                    WidgetView(widget: widget, integrationManager: integrationManager)
+                        .environmentObject(configEngine)
+                        .frame(maxWidth: .infinity)
+                        .padding()
+                }
+            }
+            .frame(maxWidth: 500, maxHeight: 600)
+            .background(Color(uiColor: .systemBackground))
+            .cornerRadius(20)
+            .shadow(radius: 20)
+            .padding(40)
+        }
+        .transition(.opacity)
+        .animation(.spring(response: 0.3, dampingFraction: 0.8), value: widget.id)
+    }
+}
+
+// MARK: - Suggestion Row
+
+struct SuggestionRow: View {
+    let icon: String
+    let text: String
+    let color: Color
+    
+    var body: some View {
+        HStack(spacing: 12) {
+            Image(systemName: icon)
+                .font(.body)
+                .foregroundColor(color)
+                .frame(width: 24)
+            
+            Text(text)
+                .font(.subheadline)
+                .foregroundColor(.primary)
+            
+            Spacer()
+        }
+        .padding(.vertical, 4)
+    }
+}
+
+// MARK: - Empty State
+
+struct EmptyStateView: View {
+    var body: some View {
+        VStack(spacing: 30) {
+            Image(systemName: "sparkles")
+                .font(.system(size: 80))
+                .foregroundColor(.blue)
+            
+            VStack(spacing: 12) {
+                Text("Welcome to Your Personalized Dashboard")
+                    .font(.title)
+                    .fontWeight(.bold)
+                    .multilineTextAlignment(.center)
+                
+                Text("This app learns from you and adapts to your needs. Start by chatting with the AI assistant to create your first dashboard.")
+                    .font(.body)
+                    .foregroundColor(.secondary)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 40)
+            }
+            
+            VStack(spacing: 16) {
+                FeatureRow(icon: "message.fill", title: "Natural Language", description: "Just talk to the app like a human")
+                FeatureRow(icon: "chart.bar.fill", title: "Smart Widgets", description: "Visualize data your way")
+                FeatureRow(icon: "link", title: "Integrations", description: "Connect calendars, health, finance")
+            }
+            .padding(.horizontal, 40)
+        }
+        .padding()
+    }
+}
+
+struct FeatureRow: View {
+    let icon: String
+    let title: String
+    let description: String
+    
+    var body: some View {
+        HStack(spacing: 16) {
+            Image(systemName: icon)
+                .font(.system(size: 24))
+                .foregroundColor(.blue)
+                .frame(width: 40)
+            
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title)
+                    .font(.headline)
+                Text(description)
+                    .font(.subheadline)
+                    .foregroundColor(.secondary)
+            }
+            
+            Spacer()
+        }
+    }
+}
+
+// MARK: - Preview
+
+#Preview {
+    ContentView()
+}

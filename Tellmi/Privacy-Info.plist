@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSCalendarsUsageDescription</key>
+	<string>Tellmi needs access to your calendar to display events and help you stay organized.</string>
+	<key>NSRemindersUsageDescription</key>
+	<string>Tellmi needs access to your reminders to show your tasks and to-dos.</string>
+	<key>NSHealthShareUsageDescription</key>
+	<string>Tellmi needs access to your health data to display fitness metrics like step count and activity.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>Tellmi may update your health data when you track activities.</string>
+    <key>NSCalendarsUsageDescription</key>
+    <string>Tellmi needs access to your calendar to display upcoming events in your dashboard.</string>
+</dict>
+</plist>

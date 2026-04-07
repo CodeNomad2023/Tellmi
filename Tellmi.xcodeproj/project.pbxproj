@@ -1,0 +1,691 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		9704913E2F70758700342BDF /* MSAL in Frameworks */ = {isa = PBXBuildFile; productRef = 9704913D2F70758700342BDF /* MSAL */; };
+		970C86952F68DBB6000CB5FB /* EventKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 970C86942F68DBB6000CB5FB /* EventKit.framework */; };
+		978D75F72F80172300179ABA /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 978D75F62F80172300179ABA /* FirebaseAnalytics */; };
+		978D75F92F80172300179ABA /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 978D75F82F80172300179ABA /* FirebaseAuth */; };
+		978D75FB2F80172300179ABA /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 978D75FA2F80172300179ABA /* FirebaseFirestore */; };
+		97F349A92F7D540100B064C7 /* File.txt in Resources */ = {isa = PBXBuildFile; fileRef = 97F349A82F7D540100B064C7 /* File.txt */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		979FF8462F64ABCB005ADE62 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 979FF8302F64ABC9005ADE62 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 979FF8372F64ABC9005ADE62;
+			remoteInfo = Tellmi;
+		};
+		979FF8502F64ABCB005ADE62 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 979FF8302F64ABC9005ADE62 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 979FF8372F64ABC9005ADE62;
+			remoteInfo = Tellmi;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		970C86942F68DBB6000CB5FB /* EventKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = EventKit.framework; path = System/Library/Frameworks/EventKit.framework; sourceTree = SDKROOT; };
+		979FF8382F64ABC9005ADE62 /* Tellmi.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Tellmi.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		979FF8452F64ABCB005ADE62 /* TellmiTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TellmiTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		979FF84F2F64ABCB005ADE62 /* TellmiUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TellmiUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		97F349A82F7D540100B064C7 /* File.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = File.txt; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		970491402F707B5100342BDF /* Exceptions for "Tellmi" folder in "Tellmi" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 979FF8372F64ABC9005ADE62 /* Tellmi */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		979FF83A2F64ABC9005ADE62 /* Tellmi */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				970491402F707B5100342BDF /* Exceptions for "Tellmi" folder in "Tellmi" target */,
+			);
+			path = Tellmi;
+			sourceTree = "<group>";
+		};
+		979FF8482F64ABCB005ADE62 /* TellmiTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = TellmiTests;
+			sourceTree = "<group>";
+		};
+		979FF8522F64ABCB005ADE62 /* TellmiUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = TellmiUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		979FF8352F64ABC9005ADE62 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				970C86952F68DBB6000CB5FB /* EventKit.framework in Frameworks */,
+				9704913E2F70758700342BDF /* MSAL in Frameworks */,
+				978D75F72F80172300179ABA /* FirebaseAnalytics in Frameworks */,
+				978D75FB2F80172300179ABA /* FirebaseFirestore in Frameworks */,
+				978D75F92F80172300179ABA /* FirebaseAuth in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		979FF8422F64ABCB005ADE62 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		979FF84C2F64ABCB005ADE62 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		970C86932F68DBB6000CB5FB /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				970C86942F68DBB6000CB5FB /* EventKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		979FF82F2F64ABC9005ADE62 = {
+			isa = PBXGroup;
+			children = (
+				979FF83A2F64ABC9005ADE62 /* Tellmi */,
+				979FF8482F64ABCB005ADE62 /* TellmiTests */,
+				979FF8522F64ABCB005ADE62 /* TellmiUITests */,
+				970C86932F68DBB6000CB5FB /* Frameworks */,
+				979FF8392F64ABC9005ADE62 /* Products */,
+				97F349A82F7D540100B064C7 /* File.txt */,
+			);
+			sourceTree = "<group>";
+		};
+		979FF8392F64ABC9005ADE62 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				979FF8382F64ABC9005ADE62 /* Tellmi.app */,
+				979FF8452F64ABCB005ADE62 /* TellmiTests.xctest */,
+				979FF84F2F64ABCB005ADE62 /* TellmiUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		979FF8372F64ABC9005ADE62 /* Tellmi */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 979FF8592F64ABCB005ADE62 /* Build configuration list for PBXNativeTarget "Tellmi" */;
+			buildPhases = (
+				979FF8342F64ABC9005ADE62 /* Sources */,
+				979FF8352F64ABC9005ADE62 /* Frameworks */,
+				979FF8362F64ABC9005ADE62 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				979FF83A2F64ABC9005ADE62 /* Tellmi */,
+			);
+			name = Tellmi;
+			packageProductDependencies = (
+				9704913D2F70758700342BDF /* MSAL */,
+				978D75F62F80172300179ABA /* FirebaseAnalytics */,
+				978D75F82F80172300179ABA /* FirebaseAuth */,
+				978D75FA2F80172300179ABA /* FirebaseFirestore */,
+			);
+			productName = Tellmi;
+			productReference = 979FF8382F64ABC9005ADE62 /* Tellmi.app */;
+			productType = "com.apple.product-type.application";
+		};
+		979FF8442F64ABCB005ADE62 /* TellmiTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 979FF85C2F64ABCB005ADE62 /* Build configuration list for PBXNativeTarget "TellmiTests" */;
+			buildPhases = (
+				979FF8412F64ABCB005ADE62 /* Sources */,
+				979FF8422F64ABCB005ADE62 /* Frameworks */,
+				979FF8432F64ABCB005ADE62 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				979FF8472F64ABCB005ADE62 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				979FF8482F64ABCB005ADE62 /* TellmiTests */,
+			);
+			name = TellmiTests;
+			packageProductDependencies = (
+			);
+			productName = TellmiTests;
+			productReference = 979FF8452F64ABCB005ADE62 /* TellmiTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		979FF84E2F64ABCB005ADE62 /* TellmiUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 979FF85F2F64ABCB005ADE62 /* Build configuration list for PBXNativeTarget "TellmiUITests" */;
+			buildPhases = (
+				979FF84B2F64ABCB005ADE62 /* Sources */,
+				979FF84C2F64ABCB005ADE62 /* Frameworks */,
+				979FF84D2F64ABCB005ADE62 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				979FF8512F64ABCB005ADE62 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				979FF8522F64ABCB005ADE62 /* TellmiUITests */,
+			);
+			name = TellmiUITests;
+			packageProductDependencies = (
+			);
+			productName = TellmiUITests;
+			productReference = 979FF84F2F64ABCB005ADE62 /* TellmiUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		979FF8302F64ABC9005ADE62 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2630;
+				LastUpgradeCheck = 2640;
+				TargetAttributes = {
+					979FF8372F64ABC9005ADE62 = {
+						CreatedOnToolsVersion = 26.3;
+					};
+					979FF8442F64ABCB005ADE62 = {
+						CreatedOnToolsVersion = 26.3;
+						TestTargetID = 979FF8372F64ABC9005ADE62;
+					};
+					979FF84E2F64ABCB005ADE62 = {
+						CreatedOnToolsVersion = 26.3;
+						TestTargetID = 979FF8372F64ABC9005ADE62;
+					};
+				};
+			};
+			buildConfigurationList = 979FF8332F64ABC9005ADE62 /* Build configuration list for PBXProject "Tellmi" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 979FF82F2F64ABC9005ADE62;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				97FDF56D2F70709F00437B38 /* XCRemoteSwiftPackageReference "microsoft-authentication-library-for-objc" */,
+				978D75F52F80172300179ABA /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 979FF8392F64ABC9005ADE62 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				979FF8372F64ABC9005ADE62 /* Tellmi */,
+				979FF8442F64ABCB005ADE62 /* TellmiTests */,
+				979FF84E2F64ABCB005ADE62 /* TellmiUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		979FF8362F64ABC9005ADE62 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				97F349A92F7D540100B064C7 /* File.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		979FF8432F64ABCB005ADE62 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		979FF84D2F64ABCB005ADE62 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		979FF8342F64ABC9005ADE62 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		979FF8412F64ABCB005ADE62 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		979FF84B2F64ABCB005ADE62 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		979FF8472F64ABCB005ADE62 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 979FF8372F64ABC9005ADE62 /* Tellmi */;
+			targetProxy = 979FF8462F64ABCB005ADE62 /* PBXContainerItemProxy */;
+		};
+		979FF8512F64ABCB005ADE62 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 979FF8372F64ABC9005ADE62 /* Tellmi */;
+			targetProxy = 979FF8502F64ABCB005ADE62 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		979FF8572F64ABCB005ADE62 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 9S48G29CMQ;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		979FF8582F64ABCB005ADE62 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 9S48G29CMQ;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		979FF85A2F64ABCB005ADE62 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Tellmi/Tellmi.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 6;
+				DEVELOPMENT_TEAM = 9S48G29CMQ;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Tellmi/Info.plist;
+				INFOPLIST_KEY_NSCalendarsUsageDescription = "Tellmi displays your calendar events to help you stay organized.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Tellmi needs access to your health data to display activity, workouts, sleep, nutrition, and health metrics in your personalized panels.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Tellmi may write health data from your activities and tracking.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Tellmi needs microphone access for voice commands.";
+				INFOPLIST_KEY_NSRemindersUsageDescription = "Tellmi can add, complete, and manage your reminders.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Tellmi needs speech recognition to let you create panels and tabs with your voice.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wrongfloor.Tellmi;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		979FF85B2F64ABCB005ADE62 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Tellmi/Tellmi.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 6;
+				DEVELOPMENT_TEAM = 9S48G29CMQ;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Tellmi/Info.plist;
+				INFOPLIST_KEY_NSCalendarsUsageDescription = "Tellmi displays your calendar events to help you stay organized.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Tellmi needs access to your health data to display activity, workouts, sleep, nutrition, and health metrics in your personalized panels.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Tellmi may write health data from your activities and tracking.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Tellmi needs microphone access for voice commands.";
+				INFOPLIST_KEY_NSRemindersUsageDescription = "Tellmi can add, complete, and manage your reminders.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Tellmi needs speech recognition to let you create panels and tabs with your voice.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wrongfloor.Tellmi;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		979FF85D2F64ABCB005ADE62 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 9S48G29CMQ;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wrongfloor.TellmiTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Tellmi.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Tellmi";
+			};
+			name = Debug;
+		};
+		979FF85E2F64ABCB005ADE62 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 9S48G29CMQ;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wrongfloor.TellmiTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Tellmi.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Tellmi";
+			};
+			name = Release;
+		};
+		979FF8602F64ABCB005ADE62 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 9S48G29CMQ;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wrongfloor.TellmiUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Tellmi;
+			};
+			name = Debug;
+		};
+		979FF8612F64ABCB005ADE62 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 9S48G29CMQ;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wrongfloor.TellmiUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Tellmi;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		979FF8332F64ABC9005ADE62 /* Build configuration list for PBXProject "Tellmi" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				979FF8572F64ABCB005ADE62 /* Debug */,
+				979FF8582F64ABCB005ADE62 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		979FF8592F64ABCB005ADE62 /* Build configuration list for PBXNativeTarget "Tellmi" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				979FF85A2F64ABCB005ADE62 /* Debug */,
+				979FF85B2F64ABCB005ADE62 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		979FF85C2F64ABCB005ADE62 /* Build configuration list for PBXNativeTarget "TellmiTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				979FF85D2F64ABCB005ADE62 /* Debug */,
+				979FF85E2F64ABCB005ADE62 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		979FF85F2F64ABCB005ADE62 /* Build configuration list for PBXNativeTarget "TellmiUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				979FF8602F64ABCB005ADE62 /* Debug */,
+				979FF8612F64ABCB005ADE62 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		978D75F52F80172300179ABA /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.11.0;
+			};
+		};
+		97FDF56D2F70709F00437B38 /* XCRemoteSwiftPackageReference "microsoft-authentication-library-for-objc" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/AzureAD/microsoft-authentication-library-for-objc";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.3.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		9704913D2F70758700342BDF /* MSAL */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 97FDF56D2F70709F00437B38 /* XCRemoteSwiftPackageReference "microsoft-authentication-library-for-objc" */;
+			productName = MSAL;
+		};
+		978D75F62F80172300179ABA /* FirebaseAnalytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 978D75F52F80172300179ABA /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalytics;
+		};
+		978D75F82F80172300179ABA /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 978D75F52F80172300179ABA /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		978D75FA2F80172300179ABA /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 978D75F52F80172300179ABA /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 979FF8302F64ABC9005ADE62 /* Project object */;
+}
